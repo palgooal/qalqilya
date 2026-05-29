@@ -9,9 +9,26 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // مسارات لوحة المتجر
+            \Illuminate\Support\Facades\Route::middleware('web')
+                ->group(base_path('routes/owner.php'));
+
+            // مسارات لوحة الإدارة
+            \Illuminate\Support\Facades\Route::middleware('web')
+                ->group(base_path('routes/admin.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Spatie Permission middleware aliases
+        $middleware->alias([
+            'role'               => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission'         => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+        ]);
+
+        // مشاركة بيانات Admin Layout تلقائياً
+        $middleware->append(\App\Http\Middleware\ShareAdminData::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

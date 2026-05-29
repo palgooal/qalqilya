@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    // Google Maps API
+    'google_maps' => [
+        'key' => env('GOOGLE_MAPS_KEY'),
+    ],
+
+    // OpenAI — Phase 2
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+        'model'   => env('AI_MODEL', 'gpt-4o-mini'),
+    ],
+
 ];

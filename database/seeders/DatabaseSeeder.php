@@ -1,25 +1,25 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| DatabaseSeeder — نقطة الدخول الرئيسية للـ Seeders
+|--------------------------------------------------------------------------
+| الترتيب مهم: الأدوار أولاً ← Admin ← التصنيفات
+| للتشغيل: php artisan migrate:fresh --seed
+*/
+
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RoleSeeder::class,       // الأدوار والصلاحيات (Spatie Permission)
+            AdminUserSeeder::class,  // مستخدم Super Admin افتراضي
+            CategorySeeder::class,   // تصنيفات قلقيلية الرئيسية والفرعية
         ]);
     }
 }
